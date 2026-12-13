@@ -2,7 +2,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 
-from users.forms import RegistrationForm
+from users.forms import RegistrationForm, ProfileForm
 from users.models import UserProfile
 
 
@@ -44,8 +44,27 @@ def profile(request):
         },
     )
 
+    if request.method == "POST":
+        form = ProfileForm(
+            request.POST,
+            instance=user_profile,
+        )
+
+        if form.is_valid():
+            form.save()
+
+            return redirect("users:profile")
+
+    else:
+        form = ProfileForm(
+            instance=user_profile,
+        )
+
     return render(
         request,
         "users/profile.html",
-        {"profile": user_profile},
+        {
+            "profile": user_profile,
+            "form": form,
+        },
     )

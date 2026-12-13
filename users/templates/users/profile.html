@@ -7,7 +7,7 @@
 {% block extra_css %}
 <link
     rel="stylesheet"
-    href="{% static 'users/css/profile.css' %}"
+    href="{% static 'users/css/profile.css' %}?v=2"
 >
 {% endblock %}
 
@@ -72,17 +72,39 @@
                 </p>
             {% endif %}
 
+            <div class="profile-edit-bio">
+
+                <h3>Edit About Me</h3>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="profile-bio-field">
+
+                        <label for="{{ form.bio.id_for_label }}">
+                            Your description
+                        </label>
+
+                        {{ form.bio }}
+
+                        {% if form.bio.errors %}
+                            <div class="profile-bio-errors">
+                                {{ form.bio.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                    <button type="submit" class="save-profile-button">
+                        Save Changes
+                    </button>
+
+                </form>
+
+            </div>
+
         </section>
 
-    </div>
-
-    <div class="profile-actions">
-        <form method="POST" action="{% url 'users:logout' %}">
-            {% csrf_token %}
-            <button type="submit" class="logout-button">
-                Logout
-            </button>
-        </form>
     </div>
 
 </div>

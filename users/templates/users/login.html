@@ -1,0 +1,66 @@
+{% extends "problems/base.html" %}
+{% load static %}
+
+{% block title %}Login | Programming Platform{% endblock %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{% static 'users/css/auth.css' %}"
+>
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <div class="auth-icon" aria-hidden="true">↗</div>
+
+            <h1>Welcome Back</h1>
+
+            <p>
+                Sign in to continue your programming journey.
+            </p>
+        </div>
+
+
+        <form method="POST" class="auth-form">
+
+            {% csrf_token %}
+
+            {% for hidden in form.hidden_fields %}
+                {{ hidden }}
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="auth-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="auth-submit-button">
+                Login
+            </button>
+
+        </form>
+
+
+        <div class="auth-footer">
+            <p>
+                Don't have an account?
+                <a href="{% url 'users:register' %}">
+                    Create an account
+                </a>
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

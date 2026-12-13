@@ -1,0 +1,221 @@
+/* ==============================
+   Profile Container
+============================== */
+
+.profile-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.profile-header {
+    margin-bottom: 28px;
+}
+
+.profile-header h1 {
+    margin-top: 0;
+}
+
+.profile-header p {
+    margin-bottom: 0;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+
+/* ==============================
+   Profile Layout
+============================== */
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.profile-card {
+    min-width: 0;
+    padding: 28px;
+
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+
+/* ==============================
+   Profile Identity
+============================== */
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 76px;
+    height: 76px;
+    margin-bottom: 20px;
+
+    background-color: #dbeafe;
+    color: #2563eb;
+
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.profile-display-name {
+    margin: 0 0 6px;
+    color: #1e293b;
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+.profile-username {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   Profile Information
+============================== */
+
+.profile-divider {
+    height: 1px;
+    margin: 24px 0;
+    background-color: #e2e8f0;
+}
+
+.profile-information {
+    display: grid;
+    gap: 20px;
+}
+
+.profile-information-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.information-label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.information-value {
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   About Me
+============================== */
+
+.profile-section-heading {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.profile-section-heading h2 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 19px;
+}
+
+.profile-bio {
+    margin: 0;
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.profile-bio-empty {
+    color: #94a3b8;
+    font-style: italic;
+}
+
+
+/* ==============================
+   Profile Actions
+============================== */
+
+.profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+.profile-actions form {
+    margin: 0;
+}
+
+.logout-button {
+    padding: 11px 22px;
+
+    background-color: #ffffff;
+    color: #dc2626;
+
+    border: 1px solid #fecaca;
+    border-radius: 7px;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.logout-button:hover {
+    background-color: #fef2f2;
+    border-color: #fca5a5;
+}
+
+
+/* ==============================
+   Responsive Design
+============================== */
+
+@media (max-width: 750px) {
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .profile-card {
+        padding: 22px;
+    }
+
+    .profile-display-name {
+        font-size: 21px;
+    }
+
+    .profile-actions {
+        justify-content: stretch;
+    }
+
+    .profile-actions form {
+        width: 100%;
+    }
+
+    .logout-button {
+        width: 100%;
+    }
+
+}

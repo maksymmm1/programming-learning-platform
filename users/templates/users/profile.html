@@ -1,0 +1,90 @@
+{% extends "problems/base.html" %}
+
+{% load static %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{% static 'users/css/profile.css' %}"
+>
+{% endblock %}
+
+{% block content %}
+
+<div class="profile-container">
+
+    <div class="page-heading profile-header">
+        <h1>My Profile</h1>
+        <p>Manage your account information and view your profile.</p>
+    </div>
+
+    <div class="profile-layout">
+
+        <section class="profile-card">
+
+            <div class="profile-avatar" aria-hidden="true">
+                {{ profile.display_name|default:request.user.username|first|upper }}
+            </div>
+
+            <h2 class="profile-display-name">
+                {{ profile.display_name|default:request.user.username }}
+            </h2>
+
+            <p class="profile-username">
+                @{{ request.user.username }}
+            </p>
+
+            <div class="profile-divider"></div>
+
+            <div class="profile-information">
+
+                <div class="profile-information-item">
+                    <span class="information-label">Email</span>
+                    <span class="information-value">
+                        {{ request.user.email|default:"Not provided" }}
+                    </span>
+                </div>
+
+                <div class="profile-information-item">
+                    <span class="information-label">Member Since</span>
+                    <span class="information-value">
+                        {{ request.user.date_joined|date:"F d, Y" }}
+                    </span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="profile-card profile-bio-card">
+
+            <div class="profile-section-heading">
+                <h2>About Me</h2>
+            </div>
+
+            {% if profile.bio %}
+                <p class="profile-bio">{{ profile.bio }}</p>
+            {% else %}
+                <p class="profile-bio profile-bio-empty">
+                    No bio yet. Your profile doesn't have a description.
+                </p>
+            {% endif %}
+
+        </section>
+
+    </div>
+
+    <div class="profile-actions">
+        <form method="POST" action="{% url 'users:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-button">
+                Logout
+            </button>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

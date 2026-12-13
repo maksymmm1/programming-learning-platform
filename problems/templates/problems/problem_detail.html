@@ -113,7 +113,11 @@
                             <span>Code Editor</span>
                         </div>
 
-                        <div id="code-editor" class="code-editor"></div>
+                        <div
+                            id="code-editor"
+                            class="code-editor"
+                            data-problem-id="{{ problem.id }}"
+                        ></div>
 
                     </div>
 
@@ -307,6 +311,6 @@
     });
 </script>
 
-<script type="module" src="{% static 'problems/js/editor.js' %}"></script>
+<script type="module" src="{% static 'problems/js/editor.js' %}?v=2"></script>
 
 {% endblock %}

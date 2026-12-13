@@ -1,0 +1,124 @@
+{% extends "problems/base.html" %}
+
+{% block title %}
+Problems | Programming Platform
+{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <h2>Programming Problems</h2>
+
+    <p class="page-description">
+        Practice programming and improve your Python skills.
+    </p>
+
+</div>
+
+<form method="GET" class="problem-filters">
+
+    <div class="filter-field">
+
+        <label for="category">Category</label>
+
+        <select name="category" id="category">
+
+            <option value="">All Categories</option>
+
+            {% for category in categories %}
+                <option
+                    value="{{ category.id }}"
+                    {% if selected_category == category.id|stringformat:"s" %}
+                        selected
+                    {% endif %}
+                >
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+    <div class="filter-field">
+
+        <label for="difficulty">Difficulty</label>
+
+        <select name="difficulty" id="difficulty">
+
+            <option value="">All Difficulties</option>
+
+            {% for value, label in difficulties %}
+                <option
+                    value="{{ value }}"
+                    {% if selected_difficulty == value %}
+                        selected
+                    {% endif %}
+                >
+                    {{ label }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+    <div class="filter-actions">
+
+        <button type="submit">Filter</button>
+
+        <a href="{% url 'problems:problem_page_list' %}">
+            Reset
+        </a>
+
+    </div>
+
+</form>
+
+<div class="problem-list">
+
+    {% for problem in problems %}
+
+        <article class="problem-card">
+
+            <h3>
+                <a href="{% url 'problems:problem_page_detail' problem.id %}">
+                    {{ problem.title }}
+                </a>
+            </h3>
+
+            <div class="problem-meta">
+
+                <span>
+                    Category: {{ problem.category.name }}
+                </span>
+
+                <span>
+                    Difficulty: {{ problem.get_difficulty_display }}
+                </span>
+
+            </div>
+
+            <p>
+                {{ problem.description|truncatewords:20 }}
+            </p>
+
+            <a
+                class="button"
+                href="{% url 'problems:problem_page_detail' problem.id %}"
+            >
+                View Problem
+            </a>
+
+        </article>
+
+    {% empty %}
+
+        <p>No problems found.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,367 @@
+.code-editor {
+    border: 1px solid #444;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 16px 0;
+    font-size: 14px;
+}
+
+.code-editor .cm-scroller {
+    overflow: auto;
+    font-family: monospace;
+}
+
+.code-editor .cm-gutters {
+    background-color: #f3f4f6;
+    border-right: 1px solid #ddd;
+}
+
+.code-editor .cm-activeLine {
+    background-color: rgba(100, 150, 255, 0.08);
+}
+
+.code-editor .cm-activeLineGutter {
+    background-color: #e5e7eb;
+}
+
+/* Submission Results */
+
+.submission-result {
+    margin-top: 30px;
+}
+
+.result-summary {
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+}
+
+.result-summary.accepted {
+    background-color: #e8f7ed;
+    border-color: #86c99a;
+}
+
+.result-summary.wrong-answer {
+    background-color: #fdecec;
+    border-color: #e5a0a0;
+}
+
+.result-summary.error {
+    background-color: #fff3df;
+    border-color: #e8bd76;
+}
+
+.result-status {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.test-results {
+    display: grid;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.test-result {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+.test-result.passed {
+    border-left: 5px solid #28a745;
+}
+
+.test-result.failed {
+    border-left: 5px solid #dc3545;
+}
+
+.test-result.error {
+    border-left: 5px solid #fd9800;
+}
+
+.result-error-message {
+    margin-top: 10px;
+    padding: 12px;
+    background-color: #fff0f0;
+    border-radius: 6px;
+    color: #a12626;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.result-time {
+    color: #666;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   Problem Details
+============================== */
+
+.problem-container {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.problem-container .page-heading {
+    padding: 28px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.problem-container .page-heading h1 {
+    margin-top: 0;
+    margin-bottom: 18px;
+    font-size: 30px;
+}
+
+.problem-container .page-heading p {
+    display: inline-block;
+    margin: 5px 12px 0 0;
+    padding: 6px 12px;
+    background-color: #f1f5f9;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* ==============================
+   Problem Statement
+============================== */
+
+.problem-statement,
+.examples-section,
+.editor-section {
+    margin-top: 32px;
+}
+
+.problem-statement h2,
+.examples-section h2,
+.editor-section h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.statement-section {
+    margin-bottom: 24px;
+}
+
+.statement-section h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.statement-section p {
+    margin-top: 0;
+    line-height: 1.8;
+}
+
+/* ==============================
+   Examples
+============================== */
+
+.examples-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.example-card {
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.example-card h3 {
+    margin-top: 0;
+    font-size: 15px;
+}
+
+.example-card pre {
+    margin-bottom: 0;
+}
+
+/* ==============================
+   Code Editor
+============================== */
+
+.editor-heading {
+    margin-bottom: 20px;
+}
+
+.editor-heading h2 {
+    margin-bottom: 6px;
+}
+
+.editor-heading p {
+    margin-top: 0;
+}
+
+.editor-panel {
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.editor-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background-color: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.code-editor {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+}
+
+.code-editor .cm-editor {
+    min-height: 350px;
+}
+
+.code-editor .cm-scroller {
+    min-height: 350px;
+    overflow: auto;
+    font-family: monospace;
+}
+
+.submit-button {
+    margin-top: 18px;
+    padding: 12px 24px;
+}
+
+/* ==============================
+   Responsive
+============================== */
+
+@media (max-width: 700px) {
+
+    .problem-container .page-heading {
+        padding: 20px;
+    }
+
+    .problem-container .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .examples-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .code-editor .cm-editor,
+    .code-editor .cm-scroller {
+        min-height: 280px;
+    }
+
+}
+
+/* ==============================
+   Problem Page Layout
+============================== */
+
+.problem-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.problem-header {
+    padding: 24px 28px;
+    margin-bottom: 28px;
+
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+/* Two-column layout */
+
+.problem-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+/* Left column */
+
+.problem-content {
+    min-width: 0;
+}
+
+.problem-content .problem-statement,
+.problem-content .examples-section {
+    margin-top: 0;
+    margin-bottom: 28px;
+    padding: 24px;
+
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+/* Right column */
+
+.problem-sidebar {
+    min-width: 0;
+}
+
+.problem-sidebar .editor-section {
+    margin-top: 0;
+    padding: 24px;
+
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.problem-sidebar .editor-heading h2 {
+    margin-top: 0;
+}
+
+/* Examples */
+
+.examples-grid {
+    grid-template-columns: 1fr;
+}
+
+/* Editor */
+
+.code-editor .cm-editor,
+.code-editor .cm-scroller {
+    min-height: 450px;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+
+    .problem-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .problem-sidebar {
+        width: 100%;
+    }
+
+    .code-editor .cm-editor,
+    .code-editor .cm-scroller {
+        min-height: 350px;
+    }
+
+}

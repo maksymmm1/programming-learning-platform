@@ -1,0 +1,312 @@
+{% extends "problems/base.html" %}
+
+{% load static %}
+
+{% block title %}{{ problem.title }}{% endblock %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{% static 'problems/css/editor.css' %}"
+>
+{% endblock %}
+
+{% block content %}
+
+<div class="problem-container">
+
+    <!-- Problem Header -->
+
+    <div class="page-heading problem-header">
+
+        <h1>{{ problem.title }}</h1>
+
+        <p>Category: {{ problem.category.name }}</p>
+
+        <p>Difficulty: {{ problem.get_difficulty_display }}</p>
+
+    </div>
+
+
+    <!-- Main Two-Column Layout -->
+
+    <div class="problem-layout">
+
+        <!-- Left Column -->
+
+        <div class="problem-content">
+
+            <section class="problem-statement">
+
+                <h2>Problem Description</h2>
+
+                <div class="statement-section">
+                    <h3>Description</h3>
+                    <p>{{ problem.description }}</p>
+                </div>
+
+                <div class="statement-section">
+                    <h3>Input</h3>
+                    <p>{{ problem.input_description }}</p>
+                </div>
+
+                <div class="statement-section">
+                    <h3>Output</h3>
+                    <p>{{ problem.output_description }}</p>
+                </div>
+
+                <div class="statement-section">
+                    <h3>Constraints</h3>
+                    <p>{{ problem.constraints }}</p>
+                </div>
+
+            </section>
+
+
+            <section class="examples-section">
+
+                <h2>Examples</h2>
+
+                <div class="examples-grid">
+
+                    <div class="example-card">
+                        <h3>Example Input</h3>
+                        <pre>{{ problem.example_input }}</pre>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>Example Output</h3>
+                        <pre>{{ problem.example_output }}</pre>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- Right Column -->
+
+        <div class="problem-sidebar">
+
+            <section class="editor-section">
+
+                <div class="editor-heading">
+
+                    <h2>Your Solution</h2>
+
+                    <p>
+                        Write your Python code and submit it for evaluation.
+                    </p>
+
+                </div>
+
+                <form id="submission-form">
+
+                    {% csrf_token %}
+
+                    <div class="editor-panel">
+
+                        <div class="editor-toolbar">
+                            <span>Python</span>
+                            <span>Code Editor</span>
+                        </div>
+
+                        <div id="code-editor" class="code-editor"></div>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="submit-button"
+                        class="submit-button"
+                    >
+                        Submit Solution
+                    </button>
+
+                </form>
+
+                <div id="submission-result"></div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const submissionForm = document.getElementById(
+        "submission-form"
+    );
+
+    submissionForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const resultContainer = document.getElementById(
+            "submission-result"
+        );
+
+        const submitButton = document.getElementById(
+            "submit-button"
+        );
+
+        if (!window.codeEditor) {
+            resultContainer.textContent = "Code editor is not ready.";
+            return;
+        }
+
+        const sourceCode = window.codeEditor.state.doc.toString();
+
+        const csrfToken = document.querySelector(
+            "[name=csrfmiddlewaretoken]"
+        ).value;
+
+        if (!sourceCode.trim()) {
+            resultContainer.textContent = "Please enter your Python code.";
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Checking...";
+        resultContainer.textContent = "Your solution is being checked...";
+
+        try {
+            const response = await fetch(
+                "{% url 'submissions:create_submission' %}",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": csrfToken
+                    },
+
+                    body: JSON.stringify({
+                        problem_id: {{ problem.id }},
+                        source_code: sourceCode
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.error || "Submission failed."
+                );
+            }
+
+
+            resultContainer.replaceChildren();
+
+            resultContainer.className = "submission-result";
+
+            // Submission summary
+
+            const summary = document.createElement("div");
+            summary.className = "result-summary";
+
+            if (data.status.toUpperCase() === "ACCEPTED") {
+                summary.classList.add("accepted");
+            } else if (data.status.toUpperCase() === "WRONG_ANSWER") {
+                summary.classList.add("wrong-answer");
+            } else {
+                summary.classList.add("error");
+            }
+
+            const heading = document.createElement("h3");
+            heading.textContent = "Submission Result";
+
+            const status = document.createElement("p");
+            status.className = "result-status";
+            status.textContent = "Status: " + data.status;
+
+            const tests = document.createElement("p");
+            tests.textContent =
+                "Tests passed: " +
+                data.passed_tests +
+                " / " +
+                data.total_tests;
+
+            summary.append(heading, status, tests);
+
+            resultContainer.append(summary);
+
+            // Individual test results
+
+            const testHeading = document.createElement("h3");
+            testHeading.textContent = "Test Results";
+
+            const testResults = document.createElement("div");
+            testResults.className = "test-results";
+
+            data.test_results.forEach(function(test) {
+                const testContainer = document.createElement("div");
+                testContainer.className = "test-result";
+
+                if (test.status.toUpperCase() === "PASSED") {
+                    testContainer.classList.add("passed");
+                } else if (test.status.toUpperCase() === "FAILED") {
+                    testContainer.classList.add("failed");
+                } else {
+                    testContainer.classList.add("error");
+                }
+
+                const testName = document.createElement("h4");
+                testName.textContent = "Test " + test.test_number;
+
+                const testStatus = document.createElement("p");
+                testStatus.textContent = "Status: " + test.status;
+
+                const testTime = document.createElement("p");
+                testTime.className = "result-time";
+                testTime.textContent =
+                    "Execution time: " +
+                    test.execution_time +
+                    " seconds";
+
+                testContainer.append(testName, testStatus, testTime);
+
+                if (test.error_message) {
+                    const errorMessage = document.createElement("pre");
+                    errorMessage.className = "result-error-message";
+                    errorMessage.textContent = test.error_message;
+
+                    testContainer.append(errorMessage);
+                }
+
+                testResults.append(testContainer);
+            });
+
+            resultContainer.append(testHeading, testResults);
+
+            // Total execution time
+
+            if (data.execution_time !== null) {
+                const executionTime = document.createElement("p");
+                executionTime.className = "result-time";
+
+                executionTime.textContent =
+                    "Total execution time: " +
+                    data.execution_time +
+                    " seconds";
+
+                resultContainer.append(executionTime);
+            }
+
+        } catch (error) {
+            resultContainer.textContent = error.message;
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Solution";
+        }
+    });
+</script>
+
+<script type="module" src="{% static 'problems/js/editor.js' %}"></script>
+
+{% endblock %}

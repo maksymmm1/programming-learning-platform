@@ -1,0 +1,292 @@
+{% extends "problems/base.html" %}
+
+{% block title %}My Statistics{% endblock %}
+
+{% block content %}
+
+<div class="statistics-container">
+
+    <!-- Page Header -->
+
+    <div class="page-heading statistics-header">
+        <h1>My Statistics</h1>
+
+        <p class="statistics-description">
+            Track your programming progress, analyze your performance,
+            and see how far you have progressed.
+        </p>
+    </div>
+
+
+    <!-- General Statistics -->
+
+    <section class="statistics-grid">
+
+        <div class="stat-card">
+            <div class="stat-card-heading">
+                <span class="stat-label">Total Submissions</span>
+                <span class="stat-icon">⌨</span>
+            </div>
+
+            <p class="stat-value">{{ total_submissions }}</p>
+
+            <p class="stat-caption">
+                All submitted solutions
+            </p>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-card-heading">
+                <span class="stat-label">Accepted Submissions</span>
+                <span class="stat-icon">✓</span>
+            </div>
+
+            <p class="stat-value">{{ accepted_count }}</p>
+
+            <p class="stat-caption">
+                Successfully completed submissions
+            </p>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-card-heading">
+                <span class="stat-label">Solved Problems</span>
+                <span class="stat-icon">◆</span>
+            </div>
+
+            <p class="stat-value">
+                {{ solved_problem_count }}
+                <span class="stat-total">/ {{ total_problems }}</span>
+            </p>
+
+            <p class="stat-caption">
+                Published problems solved
+            </p>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-card-heading">
+                <span class="stat-label">Success Rate</span>
+                <span class="stat-icon">%</span>
+            </div>
+
+            <p class="stat-value">{{ success_rate }}%</p>
+
+            <p class="stat-caption">
+                Accepted submissions percentage
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- Overall Progress -->
+
+    <section class="statistics-section overall-progress-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Overall Progress</h2>
+
+                <p>
+                    Your progress across all published programming problems.
+                </p>
+            </div>
+
+            <span class="progress-percentage">
+                {{ completion_rate }}%
+            </span>
+        </div>
+
+
+        <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Overall problem completion"
+            aria-valuenow="{{ completion_rate }}"
+            aria-valuemin="0"
+            aria-valuemax="100"
+        >
+            <div
+                class="progress-fill overall-progress-fill"
+                style="width: {{ completion_rate }}%;"
+            ></div>
+        </div>
+
+
+        <div class="progress-footer">
+            <span>
+                {{ solved_problem_count }} problems solved
+            </span>
+
+            <span>
+                {{ total_problems }} problems available
+            </span>
+        </div>
+
+    </section>
+
+
+    <!-- Progress by Difficulty -->
+
+    <section class="statistics-section difficulty-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Progress by Difficulty</h2>
+
+                <p>
+                    Explore your achievements at different difficulty levels.
+                </p>
+            </div>
+        </div>
+
+
+        <div class="difficulty-grid">
+
+            {% for difficulty in difficulty_stats %}
+
+                <div class="difficulty-card">
+
+                    <div class="difficulty-card-heading">
+                        <h3>{{ difficulty.name }}</h3>
+
+                        <span class="difficulty-percentage">
+                            {{ difficulty.progress }}%
+                        </span>
+                    </div>
+
+
+                    <p class="difficulty-count">
+                        <strong>{{ difficulty.solved }}</strong>
+                        / {{ difficulty.total }} solved
+                    </p>
+
+
+                    <div
+                        class="progress-track"
+                        role="progressbar"
+                        aria-label="{{ difficulty.name }} completion"
+                        aria-valuenow="{{ difficulty.progress }}"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                    >
+                        <div
+                            class="progress-fill difficulty-progress-fill difficulty-{{ difficulty.name|lower }}"
+                            style="width: {{ difficulty.progress }}%;"
+                        ></div>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- Recent Activity -->
+
+    <section class="statistics-section recent-activity">
+
+        <div class="section-heading recent-activity-heading">
+            <div>
+                <h2>Recent Activity</h2>
+
+                <p>
+                    Your latest programming submissions.
+                </p>
+            </div>
+
+            <a
+                href="{% url 'submissions:submission_history' %}"
+                class="view-all-link"
+            >
+                View All →
+            </a>
+        </div>
+
+
+        {% if recent_submissions %}
+
+            <div class="recent-submissions">
+
+                {% for submission in recent_submissions %}
+
+                    <div class="recent-submission-card">
+
+                        <div class="recent-submission-main">
+
+                            <h3>
+                                {{ submission.problem.title }}
+                            </h3>
+
+                            <p>
+                                {{ submission.submitted_at|date:"M d, Y" }}
+                                at
+                                {{ submission.submitted_at|date:"H:i" }}
+                            </p>
+
+                        </div>
+
+
+                        <div class="recent-submission-info">
+
+                            <span class="status-badge status-{{ submission.status|lower }}">
+                                {{ submission.status }}
+                            </span>
+
+                            <span class="recent-tests">
+                                {{ submission.passed_tests }}/{{ submission.total_tests }} tests
+                            </span>
+
+                            <a
+                                href="{% url 'submissions:submission_detail' submission.id %}"
+                                class="details-link"
+                            >
+                                View Details →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="statistics-empty-state">
+
+                <div class="empty-state-icon" aria-hidden="true">
+                    ⌘
+                </div>
+
+                <h3>No activity yet</h3>
+
+                <p>
+                    You haven't submitted any solutions yet.
+                    Start solving programming problems to track your progress.
+                </p>
+
+                <a
+                    href="{% url 'problems:problem_page_list' %}"
+                    class="browse-problems-button"
+                >
+                    Browse Problems
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,129 @@
+{% extends "problems/base.html" %}
+
+{% block title %}Submission History{% endblock %}
+
+{% block content %}
+
+<div class="submissions-container">
+
+    <div class="page-heading submissions-header">
+        <h1>Submission History</h1>
+
+        <p class="page-description">
+            View all your previous submissions and track your progress.
+        </p>
+    </div>
+
+    {% if submissions %}
+
+        <div class="submissions-table-card">
+
+            <div class="table-heading">
+                <h2>Your Submissions</h2>
+
+                <span class="submissions-count">
+                    {{ submissions|length }} submission{{ submissions|length|pluralize }}
+                </span>
+            </div>
+
+            <div class="submissions-table-wrapper">
+
+                <table class="submissions-table">
+
+                    <thead>
+                        <tr>
+                            <th>Problem</th>
+                            <th>Status</th>
+                            <th>Tests Passed</th>
+                            <th>Execution Time</th>
+                            <th>Submitted At</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for submission in submissions %}
+
+                            <tr>
+
+                                <td class="problem-title-cell">
+                                    {{ submission.problem.title }}
+                                </td>
+
+                                <td>
+                                    <span class="status-badge status-{{ submission.status|lower }}">
+                                        {{ submission.status }}
+                                    </span>
+                                </td>
+
+                                <td class="tests-cell">
+                                    <span class="tests-passed">
+                                        {{ submission.passed_tests }}
+                                    </span>
+                                    <span class="tests-separator">/</span>
+                                    {{ submission.total_tests }}
+                                </td>
+
+                                <td class="execution-time-cell">
+                                    {% if submission.execution_time != None %}
+                                        {{ submission.execution_time }} s
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+
+                                <td class="date-cell">
+                                    {{ submission.submitted_at|date:"M d, Y" }}
+                                    <span class="submission-time">
+                                        {{ submission.submitted_at|date:"H:i" }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <a
+                                        href="{% url 'submissions:submission_detail' submission.id %}"
+                                        class="details-link"
+                                    >
+                                        View Details
+                                        <span aria-hidden="true">→</span>
+                                    </a>
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <div class="empty-state-icon" aria-hidden="true">⌘</div>
+
+            <h2>No submissions yet</h2>
+
+            <p>
+                You haven't submitted any solutions yet.
+                Start solving programming problems to track your progress here.
+            </p>
+
+            <a
+                href="{% url 'problems:problem_page_list' %}"
+                class="browse-problems-button"
+            >
+                Browse Problems
+            </a>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

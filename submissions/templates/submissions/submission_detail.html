@@ -1,0 +1,183 @@
+{% extends "problems/base.html" %}
+
+{% block title %}Submission Details{% endblock %}
+
+{% block content %}
+
+<div class="submissions-container submission-detail-container">
+
+    <a
+        href="{% url 'submissions:submission_history' %}"
+        class="back-link"
+    >
+        &larr; Back to Submission History
+    </a>
+
+    <div class="page-heading submission-detail-header">
+        <h1>Submission Details</h1>
+
+        <p>
+            Review your submitted solution and test results.
+        </p>
+    </div>
+
+    <!-- Submission Overview -->
+
+    <section class="submission-info">
+
+        <div class="submission-info-header">
+
+            <div>
+                <span class="section-label">Problem</span>
+                <h2>{{ submission.problem.title }}</h2>
+            </div>
+
+            <span class="status-badge status-{{ submission.status|lower }}">
+                {{ submission.status }}
+            </span>
+
+        </div>
+
+        <div class="submission-metadata">
+
+            <div class="metadata-item">
+                <span class="metadata-label">Submission ID</span>
+                <span class="metadata-value">#{{ submission.id }}</span>
+            </div>
+
+            <div class="metadata-item">
+                <span class="metadata-label">Submitted At</span>
+                <span class="metadata-value">
+                    {{ submission.submitted_at|date:"M d, Y H:i:s" }}
+                </span>
+            </div>
+
+            <div class="metadata-item">
+                <span class="metadata-label">Tests Passed</span>
+                <span class="metadata-value">
+                    {{ submission.passed_tests }} / {{ submission.total_tests }}
+                </span>
+            </div>
+
+            <div class="metadata-item">
+                <span class="metadata-label">Execution Time</span>
+                <span class="metadata-value">
+                    {% if submission.execution_time != None %}
+                        {{ submission.execution_time }} seconds
+                    {% else %}
+                        —
+                    {% endif %}
+                </span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Submitted Code -->
+
+    <section class="detail-section">
+
+        <div class="detail-section-heading">
+            <h2>Submitted Code</h2>
+            <span class="code-language-label">Python</span>
+        </div>
+
+        <pre class="submitted-code"><code>{{ submission.source_code }}</code></pre>
+
+    </section>
+
+    <!-- Test Results -->
+
+    <section class="detail-section">
+
+        <div class="detail-section-heading">
+            <h2>Test Results</h2>
+
+            <span class="test-count-label">
+                {{ test_results|length }} test{{ test_results|length|pluralize }}
+            </span>
+        </div>
+
+        {% if test_results %}
+
+            <div class="test-results">
+
+                {% for result in test_results %}
+
+                    <article class="test-result-card test-{{ result.status|lower }}">
+
+                        <div class="test-result-header">
+
+                            <h3>Test {{ forloop.counter }}</h3>
+
+                            <span class="status-badge status-{{ result.status|lower }}">
+                                {{ result.status }}
+                            </span>
+
+                        </div>
+
+                        <div class="test-execution-info">
+                            <span class="metadata-label">Execution Time</span>
+                            <span class="metadata-value">
+                                {{ result.execution_time }} seconds
+                            </span>
+                        </div>
+
+                        {% if not result.test_case.is_hidden %}
+
+                            <div class="test-data-section">
+
+                                <div>
+                                    <h4>Input</h4>
+                                    <pre>{{ result.test_case.input_data }}</pre>
+                                </div>
+
+                                <div>
+                                    <h4>Expected Output</h4>
+                                    <pre>{{ result.test_case.expected_output }}</pre>
+                                </div>
+
+                                <div>
+                                    <h4>Actual Output</h4>
+                                    <pre>{{ result.actual_output }}</pre>
+                                </div>
+
+                            </div>
+
+                        {% else %}
+
+                            <p class="hidden-test-notice">
+                                This is a hidden test case. Its input and expected output are not displayed.
+                            </p>
+
+                        {% endif %}
+
+                        {% if result.error_message %}
+
+                            <div class="test-error-section">
+                                <h4>Error Message</h4>
+                                <pre class="error-message">{{ result.error_message }}</pre>
+                            </div>
+
+                        {% endif %}
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="no-test-results">
+                No test results available.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

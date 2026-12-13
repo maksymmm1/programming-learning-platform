@@ -1,0 +1,720 @@
+/* ==============================
+   Submissions Container
+============================== */
+
+.submissions-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.submissions-header {
+    margin-bottom: 28px;
+}
+
+.submissions-header h1 {
+    margin-top: 0;
+}
+
+.page-description {
+    margin-bottom: 0;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+
+/* ==============================
+   Submission History
+============================== */
+
+.submissions-table-card {
+    overflow: hidden;
+
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    padding: 22px 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.table-heading h2 {
+    margin: 0;
+    font-size: 19px;
+    color: #1e293b;
+}
+
+.submissions-count {
+    padding: 6px 12px;
+
+    background-color: #eff6ff;
+    color: #2563eb;
+
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.submissions-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.submissions-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+.submissions-table th,
+.submissions-table td {
+    padding: 17px 20px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.submissions-table th {
+    background-color: #f8fafc;
+    color: #64748b;
+
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.submissions-table td {
+    color: #475569;
+    font-size: 14px;
+}
+
+.submissions-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.submissions-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.submissions-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.problem-title-cell {
+    min-width: 170px;
+    color: #1e293b !important;
+    font-weight: 600;
+}
+
+.tests-cell,
+.execution-time-cell {
+    font-variant-numeric: tabular-nums;
+}
+
+.tests-passed {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.tests-separator {
+    margin: 0 3px;
+    color: #94a3b8;
+}
+
+.date-cell {
+    color: #334155 !important;
+    font-weight: 500;
+}
+
+.submission-time {
+    display: block;
+    margin-top: 4px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+
+/* ==============================
+   Submission Status Badges
+============================== */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 11px;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.status-accepted {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.status-wrong_answer {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.status-error {
+    background-color: #fef3c7;
+    color: #a16207;
+}
+
+.status-pending,
+.status-running {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+
+/* ==============================
+   Details Link
+============================== */
+
+.details-link,
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+
+    transition: color 0.15s ease;
+}
+
+.details-link:hover,
+.back-link:hover {
+    color: #1d4ed8;
+    text-decoration: none;
+}
+
+.details-link span {
+    transition: transform 0.15s ease;
+}
+
+.details-link:hover span {
+    transform: translateX(3px);
+}
+
+
+/* ==============================
+   Empty State
+============================== */
+
+.empty-state {
+    padding: 64px 24px;
+    text-align: center;
+
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.empty-state-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+
+    background-color: #eff6ff;
+    color: #2563eb;
+
+    border-radius: 14px;
+    font-size: 28px;
+}
+
+.empty-state h2 {
+    margin-bottom: 10px;
+    color: #1e293b;
+    font-size: 22px;
+}
+
+.empty-state p {
+    max-width: 480px;
+    margin: 0 auto;
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.browse-problems-button {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 11px 20px;
+
+    background-color: #2563eb;
+    color: #ffffff;
+
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: background-color 0.15s ease;
+}
+
+.browse-problems-button:hover {
+    background-color: #1d4ed8;
+}
+
+
+/* ==============================
+   Submission Details
+============================== */
+
+.submission-info {
+    padding: 24px;
+    margin: 24px 0;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background-color: #ffffff;
+
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.submitted-code {
+    padding: 20px;
+
+    background-color: #1e293b;
+    color: #f1f5f9;
+
+    border-radius: 8px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.test-result-card {
+    padding: 20px;
+    margin-bottom: 16px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+.test-result-card pre {
+    padding: 14px;
+
+    background-color: #f1f5f9;
+    border-radius: 6px;
+
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.hidden-test-notice {
+    color: #64748b;
+    font-style: italic;
+}
+
+.test-result-card .error-message {
+    padding: 12px;
+
+    background-color: #fef2f2;
+    color: #b91c1c;
+
+    border-radius: 6px;
+}
+
+
+/* ==============================
+   Responsive Design
+============================== */
+
+@media (max-width: 850px) {
+
+    .submissions-table th,
+    .submissions-table td {
+        padding: 14px 16px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .submissions-table th,
+    .submissions-table td {
+        padding: 13px 14px;
+    }
+
+    .empty-state {
+        padding: 44px 18px;
+    }
+
+    .submission-info {
+        padding: 18px;
+    }
+
+}
+
+
+/* ==============================
+   Submission Details Page
+============================== */
+
+.submission-detail-container {
+    max-width: 1100px;
+}
+
+.submission-detail-container > .back-link {
+    display: inline-flex;
+    margin-bottom: 22px;
+}
+
+.submission-detail-header {
+    margin-bottom: 28px;
+}
+
+.submission-detail-header h1 {
+    margin-top: 0;
+}
+
+.submission-detail-header p {
+    margin-bottom: 0;
+    color: #64748b;
+}
+
+
+/* ==============================
+   Submission Overview
+============================== */
+
+.submission-detail-container .submission-info {
+    padding: 26px;
+    margin: 0 0 32px;
+
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.submission-info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.section-label {
+    display: block;
+    margin-bottom: 7px;
+
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.submission-info-header h2 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 23px;
+}
+
+.submission-info-header .status-badge {
+    flex-shrink: 0;
+    padding: 8px 13px;
+    font-size: 12px;
+}
+
+.submission-metadata {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+
+    padding-top: 24px;
+}
+
+.metadata-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.metadata-label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.metadata-value {
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   Detail Sections
+============================== */
+
+.detail-section {
+    margin-bottom: 32px;
+}
+
+.detail-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    margin-bottom: 16px;
+}
+
+.detail-section-heading h2 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 21px;
+}
+
+.code-language-label,
+.test-count-label {
+    padding: 6px 11px;
+
+    background-color: #eff6ff;
+    color: #2563eb;
+
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* ==============================
+   Submitted Code
+============================== */
+
+.submission-detail-container .submitted-code {
+    margin: 0;
+    padding: 22px;
+
+    background-color: #1e293b;
+    color: #e2e8f0;
+
+    border: 1px solid #334155;
+    border-radius: 10px;
+
+    font-family: monospace;
+    font-size: 14px;
+    line-height: 1.7;
+
+    overflow-x: auto;
+    white-space: pre;
+    overflow-wrap: normal;
+}
+
+.submission-detail-container .submitted-code code {
+    font-family: inherit;
+}
+
+
+/* ==============================
+   Test Results
+============================== */
+
+.submission-detail-container .test-results {
+    display: grid;
+    gap: 18px;
+    margin-top: 0;
+}
+
+.submission-detail-container .test-result-card {
+    padding: 22px;
+    margin: 0;
+
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.submission-detail-container .test-result-card.test-passed {
+    border-left: 4px solid #16a34a;
+}
+
+.submission-detail-container .test-result-card.test-failed {
+    border-left: 4px solid #dc2626;
+}
+
+.submission-detail-container .test-result-card.test-error {
+    border-left: 4px solid #d97706;
+}
+
+.test-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.test-result-header h3 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 17px;
+}
+
+.test-execution-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    margin: 16px 0;
+}
+
+.test-data-section {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.test-data-section h4,
+.test-error-section h4 {
+    margin: 0 0 9px;
+    color: #475569;
+    font-size: 13px;
+}
+
+.submission-detail-container .test-result-card pre {
+    min-height: 45px;
+    margin: 0;
+    padding: 13px;
+
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+
+    color: #334155;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.hidden-test-notice {
+    margin: 18px 0 0;
+    padding: 13px 15px;
+
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.test-error-section {
+    margin-top: 20px;
+}
+
+.submission-detail-container .test-result-card pre.error-message {
+    background-color: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+.no-test-results {
+    padding: 24px;
+
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    color: #64748b;
+    text-align: center;
+}
+
+
+/* ==============================
+   Responsive Design
+============================== */
+
+@media (max-width: 850px) {
+
+    .submission-metadata {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .test-data-section {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .submission-detail-container .submission-info {
+        padding: 19px;
+    }
+
+    .submission-info-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .submission-info-header h2 {
+        font-size: 20px;
+    }
+
+    .submission-metadata {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .detail-section-heading h2 {
+        font-size: 19px;
+    }
+
+    .submission-detail-container .test-result-card {
+        padding: 17px;
+    }
+
+    .submission-detail-container .submitted-code {
+        padding: 16px;
+        font-size: 12px;
+    }
+
+}
